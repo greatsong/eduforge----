@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>반응과 에너지 — EduForge</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    /**
+ * EduForge 출력물 디자인 토큰
+ *
+ * 생성된 교재/지도서/수업자료/평가도구가 공통으로 사용하는 CSS 변수.
+ * Astro 출력 엔진 및 Web Components가 참조.
+ */
+
+:root {
+  /* ── 색상 시스템 ── */
+
+  /* 브랜드 */
+  --ef-color-primary: #4f46e5;
+  --ef-color-primary-light: #818cf8;
+  --ef-color-primary-dark: #3730a3;
+  --ef-color-accent: #f59e0b;
+  --ef-color-accent-light: #fbbf24;
+
+  /* 텍스트 */
+  --ef-color-text: #1e293b;
+  --ef-color-text-secondary: #475569;
+  --ef-color-text-muted: #94a3b8;
+  --ef-color-text-inverse: #ffffff;
+
+  /* 표면 */
+  --ef-color-surface: #ffffff;
+  --ef-color-surface-dim: #f8fafc;
+  --ef-color-surface-bright: #f1f5f9;
+  --ef-color-border: #e2e8f0;
+
+  /* 의미 색상 */
+  --ef-color-success: #10b981;
+  --ef-color-warning: #f59e0b;
+  --ef-color-error: #ef4444;
+  --ef-color-info: #3b82f6;
+
+  /* 난이도 색상 (Difficulty Gradient) */
+  --ef-difficulty-remember: #93c5fd;
+  --ef-difficulty-understand: #6ee7b7;
+  --ef-difficulty-apply: #fcd34d;
+  --ef-difficulty-analyze: #fdba74;
+  --ef-difficulty-evaluate: #f87171;
+  --ef-difficulty-create: #c084fc;
+
+  /* ── 타이포그래피 ── */
+  --ef-font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --ef-font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --ef-font-size-xs: 0.75rem;    /* 12px */
+  --ef-font-size-sm: 0.875rem;   /* 14px */
+  --ef-font-size-base: 1.0625rem; /* 17px — 교재 본문 */
+  --ef-font-size-lg: 1.25rem;    /* 20px */
+  --ef-font-size-xl: 1.5rem;     /* 24px */
+  --ef-font-size-2xl: 2rem;      /* 32px */
+  --ef-font-size-3xl: 2.5rem;    /* 40px */
+
+  --ef-line-height: 1.85;
+  --ef-line-height-tight: 1.3;
+  --ef-line-height-loose: 2.0;
+
+  --ef-font-weight-normal: 400;
+  --ef-font-weight-medium: 500;
+  --ef-font-weight-semibold: 600;
+  --ef-font-weight-bold: 700;
+
+  /* ── 간격 ── */
+  --ef-space-1: 0.25rem;   /* 4px */
+  --ef-space-2: 0.5rem;    /* 8px */
+  --ef-space-3: 0.75rem;   /* 12px */
+  --ef-space-4: 1rem;      /* 16px */
+  --ef-space-5: 1.25rem;   /* 20px */
+  --ef-space-6: 1.5rem;    /* 24px */
+  --ef-space-8: 2rem;      /* 32px */
+  --ef-space-10: 2.5rem;   /* 40px */
+  --ef-space-12: 3rem;     /* 48px */
+  --ef-space-16: 4rem;     /* 64px */
+
+  /* ── 라운딩 ── */
+  --ef-radius-sm: 0.375rem;   /* 6px */
+  --ef-radius-md: 0.5rem;     /* 8px */
+  --ef-radius-lg: 0.75rem;    /* 12px */
+  --ef-radius-xl: 1rem;       /* 16px */
+  --ef-radius-full: 9999px;
+
+  /* ── 그림자 ── */
+  --ef-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ef-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --ef-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* ── 레이아웃 ── */
+  --ef-content-max-width: 48rem;  /* 768px — 교재 본문 최대 폭 */
+  --ef-page-padding: var(--ef-space-6);
+}
+
+/* ── 교육적 장치 박스 ── */
+
+.ef-box {
+  padding: var(--ef-space-5);
+  border-radius: var(--ef-radius-lg);
+  margin: var(--ef-space-6) 0;
+  font-size: var(--ef-font-size-base);
+  line-height: var(--ef-line-height);
+}
+
+.ef-box-concept {
+  background: #eff6ff;
+  border-left: 4px solid var(--ef-color-info);
+}
+
+.ef-box-example {
+  background: #f0fdf4;
+  border-left: 4px solid var(--ef-color-success);
+}
+
+.ef-box-warning {
+  background: #fffbeb;
+  border-left: 4px solid var(--ef-color-warning);
+}
+
+.ef-box-activity {
+  background: #faf5ff;
+  border-left: 4px solid #8b5cf6;
+}
+
+.ef-box-tip {
+  background: var(--ef-color-surface-dim);
+  border-left: 4px solid var(--ef-color-text-muted);
+}
+
+.ef-box-hook {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: none;
+  border-radius: var(--ef-radius-xl);
+  text-align: center;
+  font-size: var(--ef-font-size-lg);
+  font-weight: var(--ef-font-weight-semibold);
+}
+
+.ef-box-summary {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  border: none;
+  border-radius: var(--ef-radius-xl);
+  padding: var(--ef-space-8);
+}
+
+/* ── 난이도 표시 ── */
+
+.ef-difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ef-space-1);
+  padding: var(--ef-space-1) var(--ef-space-3);
+  border-radius: var(--ef-radius-full);
+  font-size: var(--ef-font-size-xs);
+  font-weight: var(--ef-font-weight-medium);
+}
+
+.ef-difficulty[data-level="remember"] { background: var(--ef-difficulty-remember); color: #1e3a5f; }
+.ef-difficulty[data-level="understand"] { background: var(--ef-difficulty-understand); color: #064e3b; }
+.ef-difficulty[data-level="apply"] { background: var(--ef-difficulty-apply); color: #78350f; }
+.ef-difficulty[data-level="analyze"] { background: var(--ef-difficulty-analyze); color: #7c2d12; }
+.ef-difficulty[data-level="evaluate"] { background: var(--ef-difficulty-evaluate); color: #7f1d1d; }
+.ef-difficulty[data-level="create"] { background: var(--ef-difficulty-create); color: #581c87; }
+
+/* ── 감정 리듬 표시 ── */
+
+.ef-emotion-bar {
+  display: flex;
+  height: 4px;
+  border-radius: var(--ef-radius-full);
+  overflow: hidden;
+  margin: var(--ef-space-4) 0;
+}
+
+.ef-emotion-bar > div {
+  flex: 1;
+  transition: opacity 0.3s;
+}
+
+.ef-emotion-high { background: var(--ef-color-accent); }
+.ef-emotion-mid { background: var(--ef-color-primary-light); }
+.ef-emotion-low { background: var(--ef-color-border); }
+
+/* ── 코드 블록 ── */
+
+.ef-code {
+  font-family: var(--ef-font-mono);
+  font-size: var(--ef-font-size-sm);
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: var(--ef-space-4);
+  border-radius: var(--ef-radius-md);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+/* ── 인터랙티브 요소 기본 스타일 ── */
+
+.ef-interactive {
+  border: 2px dashed var(--ef-color-primary-light);
+  border-radius: var(--ef-radius-lg);
+  padding: var(--ef-space-6);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ef-interactive:hover {
+  border-color: var(--ef-color-primary);
+  background: #eef2ff;
+}
+
+/* ── 반응형 ── */
+
+@media (max-width: 768px) {
+  :root {
+    --ef-font-size-base: 1rem;
+    --ef-font-size-lg: 1.125rem;
+    --ef-font-size-xl: 1.25rem;
+    --ef-font-size-2xl: 1.5rem;
+    --ef-font-size-3xl: 2rem;
+    --ef-page-padding: var(--ef-space-4);
+  }
+}
+
+
+    /* 페이지 기본 스타일 */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--ef-font-family);
+      font-size: var(--ef-font-size-base);
+      line-height: var(--ef-line-height);
+      color: var(--ef-color-text);
+      background: var(--ef-color-surface);
+    }
+
+    /* 헤더 */
+    .ef-header {
+      background: linear-gradient(135deg, var(--ef-color-primary), var(--ef-color-primary-dark));
+      color: white;
+      padding: var(--ef-space-10) var(--ef-space-6);
+      text-align: center;
+    }
+    .ef-header h1 {
+      font-size: var(--ef-font-size-2xl);
+      font-weight: var(--ef-font-weight-bold);
+      margin-bottom: var(--ef-space-2);
+    }
+    .ef-header .meta {
+      font-size: var(--ef-font-size-sm);
+      opacity: 0.85;
+    }
+
+    /* 목차 */
+    .ef-toc {
+      max-width: var(--ef-content-max-width);
+      margin: var(--ef-space-8) auto;
+      padding: 0 var(--ef-page-padding);
+    }
+    .ef-toc h2 {
+      font-size: var(--ef-font-size-lg);
+      margin-bottom: var(--ef-space-4);
+    }
+    .ef-toc a {
+      display: block;
+      padding: var(--ef-space-3) var(--ef-space-4);
+      color: var(--ef-color-text);
+      text-decoration: none;
+      border-radius: var(--ef-radius-md);
+      transition: background 0.2s;
+    }
+    .ef-toc a:hover { background: var(--ef-color-surface-bright); }
+
+    /* 챕터 */
+    .ef-chapter {
+      max-width: var(--ef-content-max-width);
+      margin: var(--ef-space-12) auto;
+      padding: 0 var(--ef-page-padding);
+    }
+    .ef-chapter h2 {
+      font-size: var(--ef-font-size-xl);
+      color: var(--ef-color-primary);
+      border-bottom: 2px solid var(--ef-color-primary-light);
+      padding-bottom: var(--ef-space-3);
+      margin-bottom: var(--ef-space-6);
+    }
+
+    /* 본문 요소 */
+    .ef-chapter h3 { font-size: var(--ef-font-size-lg); margin: var(--ef-space-8) 0 var(--ef-space-4); }
+    .ef-chapter h4 { font-size: var(--ef-font-size-base); font-weight: 600; margin: var(--ef-space-6) 0 var(--ef-space-3); }
+    .ef-chapter p { margin-bottom: var(--ef-space-4); }
+    .ef-chapter ul, .ef-chapter ol { margin: var(--ef-space-4) 0; padding-left: var(--ef-space-6); }
+    .ef-chapter li { margin-bottom: var(--ef-space-2); }
+    .ef-chapter blockquote {
+      border-left: 3px solid var(--ef-color-primary-light);
+      padding: var(--ef-space-3) var(--ef-space-4);
+      margin: var(--ef-space-4) 0;
+      background: var(--ef-color-surface-dim);
+      border-radius: 0 var(--ef-radius-md) var(--ef-radius-md) 0;
+    }
+    .ef-chapter hr { border: none; border-top: 1px solid var(--ef-color-border); margin: var(--ef-space-8) 0; }
+    .ef-chapter strong { color: var(--ef-color-primary-dark); }
+
+    /* details/summary (클릭-공개) */
+    .ef-chapter details {
+      margin: var(--ef-space-4) 0;
+      border: 1px solid var(--ef-color-border);
+      border-radius: var(--ef-radius-md);
+      overflow: hidden;
+    }
+    .ef-chapter summary {
+      padding: var(--ef-space-3) var(--ef-space-4);
+      background: var(--ef-color-surface-dim);
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+    .ef-chapter summary::before { content: '▸ '; }
+    .ef-chapter details[open] summary::before { content: '▾ '; }
+    .ef-chapter details > :not(summary) {
+      padding: 0 var(--ef-space-4) var(--ef-space-3);
+    }
+
+    /* Mermaid */
+    .mermaid { text-align: center; margin: var(--ef-space-4) 0; background: white; }
+
+    /* 푸터 */
+    .ef-footer {
+      text-align: center;
+      padding: var(--ef-space-8);
+      color: var(--ef-color-text-muted);
+      font-size: var(--ef-font-size-sm);
+      border-top: 1px solid var(--ef-color-border);
+      margin-top: var(--ef-space-16);
+    }
+  </style>
+</head>
+<body>
+  <header class="ef-header">
+    <h1>반응과 에너지</h1>
+    <div class="meta">중학교 3학년 · 화학 · 2차시</div>
+  </header>
+
+  
+
+  
+  <article class="ef-chapter" id="ch01">
+    <h2>1차시: 에너지 변화의 원리와 발열/흡열 반응</h2>
+    <h1>🔥 손난로의 비밀: 왜 같은 물질이 일상에서는 따뜻해지고, 실험실에서는 차가워질까?  </h1>
+<h2><details><summary>(🔍 핵심 질문 확인)</summary>  </h2>
+<strong>핵심 질문</strong>: "손난로를 꺼낼 땐 차가웠는데 점점 따뜻해져요. 그런데 실험실에서는 같은 물질이 에너지를 흡수한다? 왜?"  
+<strong>학습 목표</strong>: 발열/흡열 반응의 원리를 분자 수준에서 이해하고, 에너지 측정 방법을 통해 과학적 데이터로 확인하기  
+<strong>예고</strong>: 이 질문에 대한 답은 <details><summary>(🔍 숨겨진 단서)</summary>  
+<strong>단서 1</strong>: 손난로 안에는 <em>산화철(Fe₂O₃)</em>이 들어있어요.  
+<strong>단서 2</strong>: 손난로를 흔들면 내부 물질이 <em>분해</em>되면서 열을 방출해요.  
+<strong>단서 3</strong>: 실험실에선 <em>분해</em>를 멈추면 열이 흡수되는 현상이 나타나요!  
+</details>  
+</details>  </p><p><hr></p><p><h2>📚 본문: 에너지 변화의 원리와 발열/흡열 반응  </h2></p><p><h3>1️⃣ 발열 반응 vs. 흡열 반응: 모순을 풀다  </h3>
+<h4>[비유] 손난로와 냉장고  </h4>
+<strong>비유 설명</strong>:  
+<li>손난로: "철분을 분해하면 주머니 속 에너지가 <strong>터져나옵니다</strong>! (exothermic)"  </li>
+<li>냉장고: "얼음을 녹이면 외부에서 에너지를 <strong>빨아들여요</strong>! (endothermic)"  </li>
+<li>💡 <strong>공통점</strong>: 둘 다 <em>분해</em>라는 화학적 변화를 겪어요.  </li>
+<li><strong>차이점</strong>: 방출 vs. 흡수 → <strong>반응 전·후 에너지 차이</strong>가 결정해요!  </li></p><p><h4>[정의]  </h4>
+<li><strong>발열 반응(Exothermic)</strong>:  </li>
+  > 반응물의 총 에너지가 <strong>생성물보다 낮아요</strong>.  
+  > <strong>에너지 방출</strong> → 주변 온도 ↑  
+  > <em>예</em>: 손난로의 산화철 분해, 연소 반응  
+<li><strong>흡열 반응(Endothermic)</strong>:  </li>
+  > 반응물의 총 에너지가 <strong>생성물보다 높아요</strong>.  
+  > <strong>에너지 흡수</strong> → 주변 온도 ↓  
+  > <em>예</em>: 얼음 녹음, 광합성  </p><p><h4>[예시] 화학 반응식 비교  </h4>
+<pre class="mermaid">graph LR  
+A[Fe₂O₃ + C → Fe + CO₂] -->|발열| B[에너지 방출]  
+C[NH₃ + HCl → NH₄Cl] -->|흡열| D[에너지 흡수]  
+</pre>  
+<li><strong>발열 반응</strong>: `ΔH < 0` (엔탈피 변화 음수)  </li>
+<li><strong>흡열 반응</strong>: `ΔH > 0` (엔탈피 변화 양수)  </li></p><p><h4>[시각화] 에너지 흐름 화살표  </h4>
+<pre class="mermaid">flowchart LR  
+A[반응 전 에너지] -->|↓| B[반응 후 에너지]  
+B --> C[방출된 에너지]  
+C -->|열감지 스티커| D[주변 온도 ↑]  
+</pre>  
+<li><strong>실험</strong>: 열감지 스티커 2개를 사용해 손난로 내부와 실험실 온도 비교  </li>
+  - <strong>관찰</strong>: 손난로 주변은 빨강(따뜻), 실험실 주변은 파랑(차가움)  </p><p><h4>[형성평가]  </h4>
+<details><summary>(✅ 퀴즈 1) 손난로가 따뜻해지는 이유?</summary>  
+<li>철분이 <strong>분해</strong>되면서 에너지를 방출하기 때문  </li>
+<li>철분이 <strong>산화</strong>되면서 에너지를 흡수하기 때문  </li>
+<li>철분이 <strong>증발</strong>하면서 에너지를 저장하기 때문  </li>
+</details>  
+<strong>정답</strong>: 1번  
+<details><summary>(✅ 퀴즈 2) 흡열 반응의 엔탈피 기호?</summary>  
+<strong>ΔH</strong>는 발열/흡열 반응에서 <strong>에너지 차이</strong>를 나타내는 기호입니다.  
+<li>발열: `ΔH = -X kJ` (X는 방출된 에너지)  </li>
+<li>흡열: `ΔH = +X kJ` (X는 흡수된 에너지)  </li>
+</details>  </p><p><hr></p><p><h3>2️⃣ 에너지 변화 측정: 데이터로 보는 분자 운동  </h3>
+<h4>[실험 매뉴얼] 온도계로 반응 관찰하기  </h4>
+<li><strong>준비물</strong>: 시험관, NaOH 용액, HCl 용액, 온도계, 스톱워치  </li>
+<li><strong>절차</strong>:  </li>
+   - NaOH에 HCl을 천천히 넣으며 <strong>5초마다 온도 기록</strong>  
+   - <details><summary>(⚠️ 주의) 혼합 시 급격한 반응 주의!</summary>  
+     <strong>안전 규칙</strong>: 보호안경 착용, 천천히 첨가하기  
+   </details>  
+<li><strong>예상 결과</strong>:  </li>
+   - <strong>발열 반응</strong>: 온도 ↑ → `ΔH < 0`  
+   - <strong>흡열 반응</strong>: 온도 ↓ → `ΔH > 0`  </p><p><h4>[비유] 분자 운동 = "공원의 아이들"  </h4>
+<li><strong>발열 반응</strong>: "아이들이 뛰어놀며 에너지를 분출해요!" (분자 운동 ↑ → 열 방출)  </li>
+<li><strong>흡열 반응</strong>: "아이들이 에너지를 흡수하며 멈춰요!" (분자 운동 ↓ → 열 흡수)  </li></p><p><h4>[시각화] 플로우차트  </h4>
+<pre class="mermaid">flowchart TD  
+A[화학 반응] --> B[분자 운동 변화]  
+B --> C{에너지 변화}  
+C -- 발열 --> D[주변 온도 ↑]  
+C -- 흡열 --> E[주변 온도 ↓]  
+</pre>  
+<li><strong>활동</strong>: 위의 실험 데이터를 바탕으로 "발열/흡열 반응 구분하기" 게임 진행  </li></p><p><h4>[형성평가]  </h4>
+<details><summary>(✅ 퀴즈 3) 발열 반응의 온도 변화?</summary>  
+<strong>정답</strong>: 주변 온도가 <strong>상승</strong>합니다.  
+</details>  
+<details><summary>(✅ 퀴즈 4) 흡열 반응의 예시?</summary>  
+<strong>정답</strong>: NH₃ + HCl → NH₄Cl (염화암모늄 생성)  
+</details>  </p><p><hr></p><p><h2>🧪 활동: "손난로 vs. 실험실" 에너지 변화 탐구  </h2>
+<strong>과제</strong>:  
+<li>손난로를 10분간 흔들어 <strong>온도 변화</strong> 기록  </li>
+<li>실험실에서 <strong>흡열 반응</strong>(예: 얼음 + 물)을 관찰하며 <strong>주변 온도</strong> 측정  </li>
+<li>두 실험의 데이터를 표로 정리하고, <strong>발열/흡열 반응의 차이</strong> 설명  </li></p><p><strong>표 예시</strong>:  
+| 실험 | 시작 온도 | 5분 후 온도 | 반응 유형 | 에너지 변화 방향 |  
+|------|-----------|-------------|----------|------------------|  
+| 손난로 | 20°C      | 35°C        | 발열     | 방출 → 주변 ↑    |  
+| 흡열 실험 | 20°C      | 15°C        | 흡열     | 흡수 → 주변 ↓    |  </p><p><hr></p><p><h2>📌 정리: 연결 지도  </h2>
+<pre class="mermaid">mindmap  
+  root((에너지 변화 원리))  
+    발열/흡열 반응  
+      분자 운동 변화  
+      엔탈피 변화(ΔH)  
+    에너지 보존 법칙  
+      "에너지는 사라지지 않아요!"  
+    일상 적용 사례  
+      요리(튀김)  
+      근육 수축(ATP 분해)  
+</pre>  
+<li><strong>핵심 연결</strong>:  </li>
+  - "손난로 발열" → "발열 반응" → "에너지 보존"  
+  - "얼음 녹음" → "흡열 반응" → "생체 에너지" (근육 수축)  </p><p><hr></p><p><h2>🔄 전이: 다음 단원과 연결  </h2>
+<li><strong>다음 단원</strong>: "산-염기 중화 반응"  </li>
+  - <strong>예고</strong>: "중화 반응도 발열/흡열 반응의 일종이에요! 왜?"  
+<li><strong>실생활 적용</strong>:  </li>
+  - <strong>발열</strong>: 캠핑용 손난로, 자동차 엔진 연소  
+  - <strong>흡열</strong>: 냉장고 냉매, 생체 광합성  </p><p><hr></p><p><h2>✅ 학습 확인  </h2>
+<strong>질문</strong>: "손난로와 실험실에서 같은 물질이 다른 에너지를 보이는 이유는?"  
+<strong>답변</strong>:  
+<blockquote>"손난로에서는 <strong>발열 반응</strong>이 일어나 에너지를 방출하고,  </blockquote>
+<blockquote>실험실에선 <strong>흡열 반응</strong>을 강제로 멈추며 에너지를 흡수하기 때문이에요!  </blockquote>
+<blockquote>분자 수준에서 <strong>결합 에너지 차이</strong>가 핵심이에요."  </blockquote></p><p><strong>다음 단계</strong>: "에너지 보존 법칙을 적용해 실제 실험 데이터를 분석해보세요!"</p>
+  </article>
+  
+
+  
+
+  <footer class="ef-footer">
+    EduForge로 생성됨 — "보이면 이해된다"
+  </footer>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+  <script>
+    /**
+ * <edu-reveal> — 클릭/탭으로 답을 보여주는 인터랙티브 요소
+ *
+ * 사용법:
+ *   <edu-reveal label="정답 보기">숨겨진 내용이 여기에</edu-reveal>
+ *   <edu-reveal label="힌트 보기" type="hint">힌트 내용</edu-reveal>
+ *   <edu-reveal label="풀이 과정" type="solution" difficulty="apply">풀이 내용</edu-reveal>
+ *
+ * 속성:
+ *   label     - 버튼 텍스트 (기본: "확인하기")
+ *   type      - 스타일 변형 (default | hint | solution | concept)
+ *   difficulty - 난이도 표시 (remember | understand | apply | analyze | evaluate | create)
+ */
+
+class EduReveal extends HTMLElement {
+  static get observedAttributes() {
+    return ['label', 'type', 'difficulty'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this._open = false;
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback() {
+    this.render();
+  }
+
+  get label() {
+    return this.getAttribute('label') || '확인하기';
+  }
+
+  get type() {
+    return this.getAttribute('type') || 'default';
+  }
+
+  get difficulty() {
+    return this.getAttribute('difficulty') || '';
+  }
+
+  toggle() {
+    this._open = !this._open;
+    this.render();
+  }
+
+  render() {
+    const typeColors = {
+      default: { bg: '#f8fafc', border: '#e2e8f0', accent: '#4f46e5' },
+      hint: { bg: '#fffbeb', border: '#fde68a', accent: '#f59e0b' },
+      solution: { bg: '#f0fdf4', border: '#86efac', accent: '#10b981' },
+      concept: { bg: '#eff6ff', border: '#93c5fd', accent: '#3b82f6' },
+    };
+
+    const colors = typeColors[this.type] || typeColors.default;
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          margin: 1rem 0;
+        }
+        .container {
+          border: 1px solid ${colors.border};
+          border-radius: 0.75rem;
+          overflow: hidden;
+          transition: box-shadow 0.2s;
+        }
+        .container:hover {
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        button {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0.75rem 1rem;
+          background: ${colors.bg};
+          border: none;
+          cursor: pointer;
+          font-family: inherit;
+          font-size: 0.9375rem;
+          font-weight: 500;
+          color: #334155;
+          transition: background 0.2s;
+        }
+        button:hover {
+          background: ${colors.border};
+        }
+        .label-group {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+        .icon {
+          transition: transform 0.25s ease;
+          color: ${colors.accent};
+        }
+        .icon.open {
+          transform: rotate(180deg);
+        }
+        .difficulty {
+          font-size: 0.6875rem;
+          padding: 0.125rem 0.5rem;
+          border-radius: 9999px;
+          font-weight: 500;
+        }
+        .content {
+          display: none;
+          padding: 1rem;
+          background: #ffffff;
+          border-top: 1px solid ${colors.border};
+          font-size: 1.0625rem;
+          line-height: 1.85;
+          color: #1e293b;
+        }
+        .content.open {
+          display: block;
+          animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(-4px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      </style>
+      <div class="container">
+        <button part="trigger">
+          <span class="label-group">
+            <span>${this.label}</span>
+            ${this.difficulty ? `<span class="difficulty ef-difficulty" data-level="${this.difficulty}">${this.difficulty}</span>` : ''}
+          </span>
+          <span class="icon ${this._open ? 'open' : ''}">▾</span>
+        </button>
+        <div class="content ${this._open ? 'open' : ''}" part="content">
+          <slot></slot>
+        </div>
+      </div>
+    `;
+
+    this.shadowRoot.querySelector('button').addEventListener('click', () => this.toggle());
+  }
+}
+
+if (!customElements.get('edu-reveal')) {
+  customElements.define('edu-reveal', EduReveal);
+}
+
+    /**
+ * <edu-annotator> — 이미지/텍스트에 주석(annotation)을 달 수 있는 인터랙티브 요소
+ *
+ * 사용법:
+ *   <edu-annotator>
+ *     <div slot="content">주석을 달 대상 콘텐츠</div>
+ *     <edu-annotation x="30" y="20" label="1">이것은 세포핵입니다.</edu-annotation>
+ *     <edu-annotation x="60" y="50" label="2">이것은 미토콘드리아입니다.</edu-annotation>
+ *   </edu-annotator>
+ *
+ * 속성:
+ *   mode - 표시 모드 (hover | click | always)
+ */
+
+class EduAnnotation extends HTMLElement {
+  connectedCallback() {
+    this.style.display = 'none';
+  }
+}
+
+class EduAnnotator extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this._activeAnnotation = null;
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  get mode() {
+    return this.getAttribute('mode') || 'click';
+  }
+
+  render() {
+    const annotations = Array.from(this.querySelectorAll('edu-annotation'));
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          margin: 1.5rem 0;
+        }
+        .wrapper {
+          position: relative;
+          border: 1px solid #e2e8f0;
+          border-radius: 0.75rem;
+          overflow: hidden;
+        }
+        .content-area {
+          position: relative;
+        }
+        .marker {
+          position: absolute;
+          width: 1.75rem;
+          height: 1.75rem;
+          border-radius: 50%;
+          background: #4f46e5;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.75rem;
+          font-weight: 700;
+          cursor: pointer;
+          transform: translate(-50%, -50%);
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+          z-index: 2;
+        }
+        .marker:hover, .marker.active {
+          transform: translate(-50%, -50%) scale(1.2);
+          box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        }
+        .marker.pulse {
+          animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+          50% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+        }
+        .tooltip {
+          position: absolute;
+          background: #1e293b;
+          color: white;
+          padding: 0.5rem 0.75rem;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          line-height: 1.5;
+          max-width: 200px;
+          z-index: 10;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.2s;
+          transform: translateX(-50%);
+        }
+        .tooltip.visible {
+          opacity: 1;
+        }
+        .tooltip::after {
+          content: '';
+          position: absolute;
+          top: -6px;
+          left: 50%;
+          transform: translateX(-50%);
+          border: 6px solid transparent;
+          border-bottom-color: #1e293b;
+        }
+        .annotations-list {
+          padding: 0.75rem 1rem;
+          background: #f8fafc;
+          border-top: 1px solid #e2e8f0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+        .anno-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.375rem;
+          padding: 0.25rem 0.625rem;
+          background: white;
+          border: 1px solid #e2e8f0;
+          border-radius: 9999px;
+          font-size: 0.8125rem;
+          cursor: pointer;
+          transition: border-color 0.2s, background 0.2s;
+        }
+        .anno-chip:hover, .anno-chip.active {
+          border-color: #4f46e5;
+          background: #eef2ff;
+        }
+        .anno-chip .num {
+          width: 1.25rem;
+          height: 1.25rem;
+          border-radius: 50%;
+          background: #4f46e5;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.625rem;
+          font-weight: 700;
+        }
+      </style>
+      <div class="wrapper">
+        <div class="content-area">
+          <slot name="content"></slot>
+          ${annotations.map((a, i) => {
+            const x = a.getAttribute('x') || 50;
+            const y = a.getAttribute('y') || 50;
+            const label = a.getAttribute('label') || (i + 1);
+            return `
+              <span class="marker pulse" data-idx="${i}" style="left:${x}%;top:${y}%">${label}</span>
+              <span class="tooltip" data-idx="${i}" style="left:${x}%;top:calc(${y}% + 1.5rem)">${a.textContent}</span>
+            `;
+          }).join('')}
+        </div>
+        ${annotations.length > 0 ? `
+          <div class="annotations-list">
+            ${annotations.map((a, i) => {
+              const label = a.getAttribute('label') || (i + 1);
+              return `<span class="anno-chip" data-idx="${i}"><span class="num">${label}</span>${a.textContent.slice(0, 20)}${a.textContent.length > 20 ? '...' : ''}</span>`;
+            }).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    // 이벤트 바인딩
+    this.shadowRoot.querySelectorAll('.marker, .anno-chip').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = el.dataset.idx;
+        this._toggleAnnotation(idx);
+      });
+    });
+  }
+
+  _toggleAnnotation(idx) {
+    const isActive = this._activeAnnotation === idx;
+    this._activeAnnotation = isActive ? null : idx;
+
+    this.shadowRoot.querySelectorAll('.tooltip').forEach(t => t.classList.remove('visible'));
+    this.shadowRoot.querySelectorAll('.marker').forEach(m => m.classList.remove('active'));
+    this.shadowRoot.querySelectorAll('.anno-chip').forEach(c => c.classList.remove('active'));
+
+    if (!isActive) {
+      this.shadowRoot.querySelector(`.tooltip[data-idx="${idx}"]`)?.classList.add('visible');
+      this.shadowRoot.querySelector(`.marker[data-idx="${idx}"]`)?.classList.add('active');
+      this.shadowRoot.querySelector(`.anno-chip[data-idx="${idx}"]`)?.classList.add('active');
+    }
+  }
+}
+
+if (!customElements.get('edu-annotation')) {
+  customElements.define('edu-annotation', EduAnnotation);
+}
+if (!customElements.get('edu-annotator')) {
+  customElements.define('edu-annotator', EduAnnotator);
+}
+
+    /**
+ * <edu-compare> — 두 가지 개념/방법/관점을 나란히 비교하는 인터랙티브 요소
+ *
+ * 사용법:
+ *   <edu-compare left-title="기존 방법" right-title="새로운 방법">
+ *     <div slot="left">기존 방법 설명...</div>
+ *     <div slot="right">새로운 방법 설명...</div>
+ *   </edu-compare>
+ *
+ *   <edu-compare left-title="장점" right-title="단점" mode="toggle">
+ *     <div slot="left">장점 내용</div>
+ *     <div slot="right">단점 내용</div>
+ *   </edu-compare>
+ *
+ * 속성:
+ *   left-title   - 왼쪽 제목
+ *   right-title  - 오른쪽 제목
+ *   left-color   - 왼쪽 강조색 (기본: #3b82f6)
+ *   right-color  - 오른쪽 강조색 (기본: #8b5cf6)
+ *   mode         - 표시 모드 (side-by-side | toggle | overlay)
+ */
+
+class EduCompare extends HTMLElement {
+  static get observedAttributes() {
+    return ['left-title', 'right-title', 'left-color', 'right-color', 'mode'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this._activePanel = 'both'; // 'left', 'right', 'both'
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback() {
+    this.render();
+  }
+
+  get leftTitle() { return this.getAttribute('left-title') || 'A'; }
+  get rightTitle() { return this.getAttribute('right-title') || 'B'; }
+  get leftColor() { return this.getAttribute('left-color') || '#3b82f6'; }
+  get rightColor() { return this.getAttribute('right-color') || '#8b5cf6'; }
+  get mode() { return this.getAttribute('mode') || 'side-by-side'; }
+
+  _setActive(panel) {
+    this._activePanel = panel;
+    this.render();
+  }
+
+  render() {
+    const isToggle = this.mode === 'toggle';
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          margin: 1.5rem 0;
+        }
+        .container {
+          border: 1px solid #e2e8f0;
+          border-radius: 0.75rem;
+          overflow: hidden;
+        }
+
+        /* 탭 헤더 */
+        .tabs {
+          display: flex;
+          background: #f8fafc;
+          border-bottom: 1px solid #e2e8f0;
+        }
+        .tab {
+          flex: 1;
+          padding: 0.625rem 1rem;
+          text-align: center;
+          font-size: 0.875rem;
+          font-weight: 600;
+          cursor: pointer;
+          border: none;
+          background: transparent;
+          font-family: inherit;
+          transition: background 0.2s, color 0.2s;
+          position: relative;
+        }
+        .tab:first-child { border-right: 1px solid #e2e8f0; }
+        .tab:hover { background: #f1f5f9; }
+        .tab.active-left {
+          background: white;
+          color: ${this.leftColor};
+        }
+        .tab.active-left::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: ${this.leftColor};
+        }
+        .tab.active-right {
+          background: white;
+          color: ${this.rightColor};
+        }
+        .tab.active-right::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: ${this.rightColor};
+        }
+
+        /* 병렬 비교 */
+        .panels {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel {
+          padding: 1rem;
+          font-size: 1.0625rem;
+          line-height: 1.85;
+          color: #1e293b;
+        }
+        .panel-left {
+          border-right: 1px solid #e2e8f0;
+          border-top: 3px solid ${this.leftColor};
+        }
+        .panel-right {
+          border-top: 3px solid ${this.rightColor};
+        }
+
+        /* 토글 모드 */
+        .panels.toggle {
+          grid-template-columns: 1fr;
+        }
+        .panels.toggle .panel { display: none; }
+        .panels.toggle .panel.active { display: block; }
+
+        /* VS 배지 */
+        .vs-badge {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          top: -1px;
+          width: 2rem;
+          height: 2rem;
+          background: #1e293b;
+          color: white;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.625rem;
+          font-weight: 700;
+          z-index: 1;
+        }
+
+        /* 반응형 */
+        @media (max-width: 640px) {
+          .panels:not(.toggle) {
+            grid-template-columns: 1fr;
+          }
+          .panel-left {
+            border-right: none;
+            border-bottom: 1px solid #e2e8f0;
+          }
+        }
+      </style>
+      <div class="container">
+        <div class="tabs" style="position:relative">
+          <button class="tab ${this._activePanel === 'left' || this._activePanel === 'both' ? 'active-left' : ''}"
+                  data-panel="left">${this.leftTitle}</button>
+          ${!isToggle ? '<span class="vs-badge">VS</span>' : ''}
+          <button class="tab ${this._activePanel === 'right' || this._activePanel === 'both' ? 'active-right' : ''}"
+                  data-panel="right">${this.rightTitle}</button>
+        </div>
+        <div class="panels ${isToggle ? 'toggle' : ''}">
+          <div class="panel panel-left ${this._activePanel === 'left' || this._activePanel === 'both' ? 'active' : ''}">
+            <slot name="left"></slot>
+          </div>
+          <div class="panel panel-right ${this._activePanel === 'right' || this._activePanel === 'both' ? 'active' : ''}">
+            <slot name="right"></slot>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // 이벤트
+    this.shadowRoot.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const panel = tab.dataset.panel;
+        if (isToggle) {
+          this._setActive(panel);
+        } else {
+          // side-by-side는 클릭 시 해당 패널 강조
+          this._setActive(this._activePanel === panel ? 'both' : panel);
+        }
+      });
+    });
+  }
+}
+
+if (!customElements.get('edu-compare')) {
+  customElements.define('edu-compare', EduCompare);
+}
+
+  </script>
+</body>
+</html>
